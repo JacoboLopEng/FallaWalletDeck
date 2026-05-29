@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FallaWallet — Lanzadera 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #FF6B00;
+  --orange-light: #FF8F00;
+  --orange-dim: rgba(255,107,0,0.15);
+  --white: #ffffff;
+  --off: rgba(255,255,255,0.55);
+  --muted: rgba(255,255,255,0.25);
+  --faint: rgba(255,255,255,0.07);
+  --bg: #080808;
+  --card: #0f0f0f;
+  --border: rgba(255,255,255,0.06);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── SLIDE ENGINE ── */
+.slide {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 8vw;
+}
+.slide + .slide {
+  border-top: 1px solid var(--border);
+}
+
+/* ── GRID ── */
+.grid-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,107,0,0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,107,0,0.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── GLOW UTILITY ── */
+.glow {
+  position: absolute; border-radius: 50%; pointer-events: none;
+}
+
+/* ── SLIDE NUMBER ── */
+.slide-num {
+  position: absolute; top: 36px; right: 8vw;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--muted);
+  letter-spacing: 0.15em;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 8vw;
+  background: rgba(8,8,8,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { display:flex; align-items:center; gap:8px; }
+.nav-logo-icon { width:22px; height:22px; }
+.nav-logo-text {
+  font-family: 'Syne', sans-serif; font-weight:800; font-size:14px;
+  color:white; letter-spacing:-0.01em;
+}
+.nav-logo-text em { color:var(--orange); font-style:normal; }
+.nav-links { display:flex; gap:28px; }
+.nav-links a {
+  font-size:11px; color:var(--muted); text-decoration:none;
+  letter-spacing:0.12em; text-transform:uppercase; font-weight:600;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color:var(--white); }
+.nav-tag {
+  font-family:'JetBrains Mono',monospace; font-size:10px;
+  color:var(--orange); letter-spacing:0.1em;
+  background:var(--orange-dim); border:1px solid rgba(255,107,0,0.25);
+  border-radius:20px; padding:4px 12px;
+}
+
+/* ══════════════════════════════
+   SLIDE 1 — PORTADA
+══════════════════════════════ */
+#s1 { justify-content:center; }
+.s1-glow-a {
+  top:-200px; left:50%; transform:translateX(-50%);
+  width:900px; height:700px;
+  background: radial-gradient(ellipse, rgba(255,107,0,0.18) 0%, transparent 65%);
+  filter: blur(80px);
+}
+.s1-glow-b {
+  bottom:-100px; right:-100px;
+  width:500px; height:500px;
+  background: radial-gradient(circle, rgba(255,143,0,0.08) 0%, transparent 65%);
+  filter: blur(50px);
+}
+.s1-top-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--orange-dim); border:1px solid rgba(255,107,0,0.25);
+  border-radius:30px; padding:6px 16px;
+  font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--orange);
+  letter-spacing:0.1em; text-transform:uppercase; margin-bottom:32px;
+  width:fit-content;
+}
+.s1-dot { width:6px; height:6px; border-radius:50%; background:var(--orange); animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+.s1-hero {
+  font-family:'Bebas Neue',sans-serif;
+  font-size: clamp(72px, 10vw, 140px);
+  line-height: 0.92; letter-spacing:-0.02em;
+  color:white; margin-bottom:8px;
+}
+.s1-hero em { color:var(--orange); font-style:normal; }
+.s1-sub {
+  font-size:18px; color:var(--off); font-weight:400;
+  max-width:600px; line-height:1.6; margin-bottom:40px;
+  letter-spacing:-0.01em;
+}
+.s1-meta {
+  display:flex; gap:32px; align-items:center;
+}
+.s1-meta-item { display:flex; flex-direction:column; gap:3px; }
+.s1-meta-val {
+  font-family:'Bebas Neue',sans-serif; font-size:32px;
+  color:white; letter-spacing:-0.02em;
+}
+.s1-meta-val em { color:var(--orange); font-style:normal; }
+.s1-meta-label { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.15em; }
+.s1-sep { width:1px; height:40px; background:var(--border); }
+.s1-author {
+  position:absolute; bottom:40px; left:8vw; right:8vw;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.s1-author-name { font-size:13px; color:var(--muted); letter-spacing:0.05em; }
+.s1-author-name em { color:white; font-style:normal; font-weight:700; }
+.s1-date { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); }
+
+/* ══════════════════════════════
+   SLIDE 2 — PROBLEMA
+══════════════════════════════ */
+#s2 { }
+.s2-glow { bottom:-200px; left:-100px; width:600px; height:600px; background:radial-gradient(circle,rgba(255,107,0,0.1) 0%,transparent 65%); filter:blur(60px); }
+.section-eyebrow {
+  font-family:'JetBrains Mono',monospace; font-size:11px;
+  color:var(--orange); letter-spacing:0.2em; text-transform:uppercase;
+  margin-bottom:20px; display:flex; align-items:center; gap:10px;
+}
+.section-eyebrow::before { content:''; width:24px; height:1px; background:var(--orange); }
+.section-title {
+  font-family:'Bebas Neue',sans-serif;
+  font-size: clamp(52px, 7vw, 96px);
+  line-height:0.95; letter-spacing:-0.02em; margin-bottom:48px;
+  color:white;
+}
+.section-title em { color:var(--orange); font-style:normal; }
+.problem-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.problem-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:20px; padding:28px 24px;
+  position:relative; overflow:hidden;
+  transition:border-color 0.3s;
+}
+.problem-card:hover { border-color:rgba(255,107,0,0.25); }
+.problem-card-accent {
+  position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,var(--orange),transparent);
+}
+.problem-icon { font-size:28px; margin-bottom:14px; }
+.problem-title { font-size:15px; font-weight:800; color:white; margin-bottom:8px; letter-spacing:-0.01em; }
+.problem-desc { font-size:12px; color:var(--off); line-height:1.65; }
+.problem-quote {
+  grid-column: span 3; margin-top:8px;
+  background:linear-gradient(135deg,rgba(255,107,0,0.08),rgba(255,107,0,0.02));
+  border:1px solid rgba(255,107,0,0.15); border-radius:16px;
+  padding:24px 28px;
+  font-size:18px; font-weight:600; color:rgba(255,255,255,0.7);
+  letter-spacing:-0.01em; line-height:1.5;
+}
+.problem-quote em { color:var(--orange); font-style:normal; }
+
+/* ══════════════════════════════
+   SLIDE 3 — MERCADO
+══════════════════════════════ */
+#s3 { }
+.s3-glow { top:-100px; right:-100px; width:600px; height:600px; background:radial-gradient(circle,rgba(255,107,0,0.1) 0%,transparent 65%); filter:blur(60px); }
+.market-layout { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; margin-top:8px; }
+.market-stats { display:flex; flex-direction:column; gap:20px; }
+.market-stat-big {
+  background:var(--card); border:1px solid var(--border); border-radius:20px;
+  padding:32px 28px; position:relative; overflow:hidden;
+}
+.market-stat-big::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,var(--orange),transparent);
+}
+.market-stat-n {
+  font-family:'Bebas Neue',sans-serif; font-size:80px; line-height:1;
+  letter-spacing:-0.03em; color:white;
+}
+.market-stat-n em { color:var(--orange); font-style:normal; }
+.market-stat-l { font-size:13px; color:var(--off); margin-top:4px; line-height:1.5; }
+.market-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.market-mini {
+  background:var(--card); border:1px solid var(--border); border-radius:16px;
+  padding:20px;
+}
+.market-mini-n {
+  font-family:'Bebas Neue',sans-serif; font-size:42px; line-height:1;
+  letter-spacing:-0.02em; color:white; margin-bottom:4px;
+}
+.market-mini-n em { color:var(--orange); font-style:normal; }
+.market-mini-l { font-size:11px; color:var(--muted); line-height:1.5; text-transform:uppercase; letter-spacing:0.08em; }
+.market-copy { padding-top:20px; }
+.market-body { font-size:15px; color:var(--off); line-height:1.75; margin-bottom:28px; }
+.market-body strong { color:white; font-weight:700; }
+.market-expansion {
+  background:var(--faint); border:1px solid var(--border); border-radius:14px; padding:20px 22px;
+}
+.market-exp-title { font-size:11px; color:var(--orange); text-transform:uppercase; letter-spacing:0.15em; font-weight:700; margin-bottom:12px; }
+.market-exp-items { display:flex; flex-direction:column; gap:8px; }
+.market-exp-item { display:flex; align-items:center; gap:10px; font-size:12px; color:var(--off); }
+.market-exp-dot { width:5px; height:5px; border-radius:50%; background:var(--orange); flex-shrink:0; }
+
+/* ══════════════════════════════
+   SLIDE 4 — SOLUCIÓN
+══════════════════════════════ */
+#s4 { }
+.s4-glow { top:50%; left:50%; transform:translate(-50%,-50%); width:800px; height:600px; background:radial-gradient(ellipse,rgba(255,107,0,0.1) 0%,transparent 60%); filter:blur(60px); }
+.solution-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:8px; }
+.sol-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:18px; padding:24px 20px;
+  position:relative; overflow:hidden;
+  transition:transform 0.2s, border-color 0.2s;
+}
+.sol-card:hover { transform:translateY(-3px); border-color:rgba(255,107,0,0.2); }
+.sol-card.featured {
+  background:linear-gradient(135deg,rgba(255,107,0,0.1),rgba(255,107,0,0.03));
+  border-color:rgba(255,107,0,0.2);
+  grid-column:span 1;
+}
+.sol-card-top { height:2px; background:linear-gradient(90deg,var(--orange),transparent); margin:-24px -20px 18px; }
+.sol-card-top.green { background:linear-gradient(90deg,#22c55e,transparent); }
+.sol-card-top.purple { background:linear-gradient(90deg,#8b5cf6,transparent); }
+.sol-emoji { font-size:22px; margin-bottom:10px; }
+.sol-title { font-size:13px; font-weight:800; color:white; margin-bottom:7px; letter-spacing:-0.01em; }
+.sol-desc { font-size:11.5px; color:var(--off); line-height:1.6; }
+.sol-tag {
+  display:inline-block; margin-top:10px;
+  background:var(--orange-dim); border:1px solid rgba(255,107,0,0.2);
+  border-radius:20px; padding:3px 9px;
+  font-size:9px; font-weight:700; color:var(--orange); text-transform:uppercase; letter-spacing:0.1em;
+}
+
+/* ══════════════════════════════
+   SLIDE 5 — MODELO DE NEGOCIO
+══════════════════════════════ */
+#s5 { }
+.s5-glow { bottom:-100px; right:-100px; width:600px; height:500px; background:radial-gradient(circle,rgba(255,107,0,0.1) 0%,transparent 65%); filter:blur(50px); }
+.biz-layout { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:8px; align-items:start; }
+.plans { display:flex; flex-direction:column; gap:14px; }
+.plan-card {
+  background:var(--card); border:1px solid var(--border); border-radius:20px; padding:26px 24px;
+  position:relative; overflow:hidden;
+}
+.plan-card.hot {
+  background:linear-gradient(135deg,rgba(255,107,0,0.1),rgba(255,107,0,0.02));
+  border-color:rgba(255,107,0,0.22);
+}
+.plan-badge { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.12em; margin-bottom:8px; }
+.plan-badge.hot { color:var(--orange); }
+.plan-price-row { display:flex; align-items:baseline; gap:6px; margin-bottom:4px; }
+.plan-price-n { font-family:'Bebas Neue',sans-serif; font-size:52px; color:white; letter-spacing:-0.03em; line-height:1; }
+.plan-price-cur { font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--orange); }
+.plan-price-unit { font-size:11px; color:var(--muted); }
+.plan-annual { font-size:11px; color:rgba(255,107,0,0.6); margin-bottom:14px; font-weight:600; }
+.plan-feats { display:flex; flex-direction:column; gap:6px; }
+.plan-feat { font-size:11.5px; color:var(--off); display:flex; align-items:center; gap:6px; }
+.plan-feat::before { content:''; width:4px; height:4px; border-radius:50%; background:rgba(255,107,0,0.5); flex-shrink:0; }
+.plan-feat.bold { color:white; font-weight:600; }
+.plan-feat.bold::before { background:var(--orange); }
+.plan-popular-tag {
+  position:absolute; top:14px; right:14px;
+  background:linear-gradient(135deg,var(--orange),var(--orange-light));
+  border-radius:20px; padding:3px 9px;
+  font-size:8px; font-weight:800; color:white; text-transform:uppercase; letter-spacing:0.08em;
+}
+.biz-right { display:flex; flex-direction:column; gap:16px; }
+.biz-metric {
+  background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 20px;
+  position:relative; overflow:hidden;
+}
+.biz-metric::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--orange),transparent); }
+.biz-metric-n { font-family:'Bebas Neue',sans-serif; font-size:44px; color:white; letter-spacing:-0.03em; line-height:1; margin-bottom:4px; }
+.biz-metric-n em { color:var(--orange); font-style:normal; }
+.biz-metric-l { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; line-height:1.5; }
+.biz-note { font-size:12px; color:var(--muted); line-height:1.6; padding:14px 18px; background:var(--faint); border-radius:12px; border:1px solid var(--border); }
+
+/* ══════════════════════════════
+   SLIDE 6 — TRACCIÓN / PRODUCTO
+══════════════════════════════ */
+#s6 { }
+.s6-glow { top:-100px; left:-100px; width:600px; height:600px; background:radial-gradient(circle,rgba(255,107,0,0.1) 0%,transparent 65%); filter:blur(60px); }
+.traction-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:8px; align-items:start; }
+.traction-stats { display:flex; flex-direction:column; gap:14px; }
+.trac-big {
+  background:var(--card); border:1px solid var(--border); border-radius:20px; padding:30px 26px;
+  position:relative; overflow:hidden;
+}
+.trac-big::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--orange),transparent); }
+.trac-big-n { font-family:'Bebas Neue',sans-serif; font-size:72px; color:white; letter-spacing:-0.04em; line-height:1; }
+.trac-big-n em { color:var(--orange); font-style:normal; }
+.trac-big-l { font-size:12px; color:var(--off); line-height:1.5; margin-top:6px; }
+.trac-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.trac-mini { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+.trac-mini-n { font-family:'Bebas Neue',sans-serif; font-size:36px; color:white; letter-spacing:-0.02em; line-height:1; }
+.trac-mini-n em { color:var(--orange); font-style:normal; }
+.trac-mini-l { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; line-height:1.5; margin-top:4px; }
+.traction-tech { display:flex; flex-direction:column; gap:12px; }
+.tech-label { font-size:11px; color:var(--orange); text-transform:uppercase; letter-spacing:0.18em; margin-bottom:4px; font-weight:700; }
+.tech-stack { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+.tech-tag {
+  background:var(--faint); border:1px solid var(--border); border-radius:8px;
+  padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--off);
+}
+.tech-tag.orange { background:var(--orange-dim); border-color:rgba(255,107,0,0.2); color:var(--orange-light); }
+.audit-box {
+  background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px;
+}
+.audit-row { display:flex; justify-content:space-between; align-items:center; font-size:12px; padding:6px 0; border-bottom:1px solid var(--border); }
+.audit-row:last-child { border-bottom:none; }
+.audit-key { color:var(--muted); }
+.audit-val { font-weight:700; color:white; }
+.audit-val.green { color:#22c55e; }
+.audit-val.orange { color:var(--orange); }
+
+/* ══════════════════════════════
+   SLIDE 7 — FUNDADOR
+══════════════════════════════ */
+#s7 { }
+.s7-glow { top:50%; right:-100px; transform:translateY(-50%); width:600px; height:600px; background:radial-gradient(circle,rgba(255,107,0,0.1) 0%,transparent 65%); filter:blur(60px); }
+.founder-layout { display:grid; grid-template-columns:320px 1fr; gap:60px; align-items:start; margin-top:8px; }
+.founder-card {
+  background:var(--card); border:1px solid var(--border); border-radius:24px; padding:32px 26px;
+  position:relative; overflow:hidden;
+}
+.founder-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--orange),transparent); }
+.founder-avatar {
+  width:72px; height:72px; border-radius:50%;
+  background:linear-gradient(135deg,var(--orange),var(--orange-light));
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Bebas Neue',sans-serif; font-size:28px; color:white;
+  margin-bottom:16px;
+}
+.founder-name { font-size:20px; font-weight:800; color:white; letter-spacing:-0.02em; margin-bottom:3px; }
+.founder-role { font-size:11px; color:var(--orange); text-transform:uppercase; letter-spacing:0.12em; margin-bottom:20px; font-weight:700; }
+.founder-facts { display:flex; flex-direction:column; gap:10px; }
+.founder-fact { display:flex; align-items:flex-start; gap:10px; }
+.founder-fact-icon { font-size:14px; flex-shrink:0; margin-top:1px; }
+.founder-fact-text { font-size:12px; color:var(--off); line-height:1.5; }
+.founder-fact-text strong { color:white; }
+.founder-right { display:flex; flex-direction:column; gap:20px; }
+.founder-timeline { position:relative; }
+.timeline-line { position:absolute; left:7px; top:8px; bottom:8px; width:1px; background:linear-gradient(to bottom,var(--orange),transparent); }
+.timeline-items { display:flex; flex-direction:column; gap:20px; }
+.timeline-item { display:flex; gap:20px; align-items:flex-start; }
+.timeline-dot { width:15px; height:15px; border-radius:50%; background:var(--orange-dim); border:1px solid var(--orange); flex-shrink:0; margin-top:2px; display:flex; align-items:center; justify-content:center; }
+.timeline-dot-inner { width:5px; height:5px; border-radius:50%; background:var(--orange); }
+.timeline-content {}
+.timeline-date { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--orange); letter-spacing:0.1em; margin-bottom:4px; }
+.timeline-title { font-size:14px; font-weight:700; color:white; margin-bottom:3px; }
+.timeline-desc { font-size:12px; color:var(--muted); line-height:1.5; }
+.founder-why {
+  background:linear-gradient(135deg,rgba(255,107,0,0.08),transparent);
+  border:1px solid rgba(255,107,0,0.15); border-radius:16px; padding:22px 24px;
+}
+.founder-why-title { font-size:11px; color:var(--orange); text-transform:uppercase; letter-spacing:0.15em; margin-bottom:10px; font-weight:700; }
+.founder-why-text { font-size:13px; color:var(--off); line-height:1.7; }
+.founder-why-text em { color:white; font-style:normal; font-weight:700; }
+
+/* ══════════════════════════════
+   SLIDE 8 — POR QUÉ LANZADERA
+══════════════════════════════ */
+#s8 { }
+.s8-glow { top:50%; left:50%; transform:translate(-50%,-50%); width:900px; height:700px; background:radial-gradient(ellipse,rgba(255,107,0,0.14) 0%,transparent 60%); filter:blur(80px); }
+.ask-layout { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:8px; align-items:start; }
+.ask-left { display:flex; flex-direction:column; gap:16px; }
+.ask-item {
+  background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px 20px;
+  display:flex; gap:14px; align-items:flex-start;
+  transition:border-color 0.2s;
+}
+.ask-item:hover { border-color:rgba(255,107,0,0.2); }
+.ask-item-num {
+  font-family:'Bebas Neue',sans-serif; font-size:32px; color:var(--orange-dim);
+  line-height:1; flex-shrink:0; margin-top:-4px; min-width:28px;
+}
+.ask-item-title { font-size:14px; font-weight:700; color:white; margin-bottom:5px; }
+.ask-item-desc { font-size:12px; color:var(--off); line-height:1.6; }
+.ask-right { display:flex; flex-direction:column; gap:16px; }
+.roadmap-label { font-size:11px; color:var(--orange); text-transform:uppercase; letter-spacing:0.15em; font-weight:700; margin-bottom:4px; }
+.roadmap-items { display:flex; flex-direction:column; gap:10px; }
+.rm-item { display:flex; gap:12px; align-items:flex-start; }
+.rm-quarter { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--orange); min-width:40px; margin-top:2px; }
+.rm-content {}
+.rm-title { font-size:13px; font-weight:700; color:white; margin-bottom:2px; }
+.rm-desc { font-size:11px; color:var(--muted); line-height:1.5; }
+.ask-cta {
+  background:linear-gradient(135deg,rgba(255,107,0,0.1),rgba(255,107,0,0.03));
+  border:1px solid rgba(255,107,0,0.2); border-radius:16px; padding:22px 24px;
+}
+.ask-cta-text { font-size:15px; color:var(--off); line-height:1.6; margin-bottom:12px; }
+.ask-cta-text em { color:white; font-style:normal; font-weight:700; }
+.ask-cta-url { font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--orange); }
+
+/* ══════════════════════════════
+   SLIDE 9 — CIERRE
+══════════════════════════════ */
+#s9 { justify-content:center; text-align:center; }
+.s9-glow { top:50%; left:50%; transform:translate(-50%,-50%); width:900px; height:700px; background:radial-gradient(ellipse,rgba(255,107,0,0.2) 0%,transparent 60%); filter:blur(80px); }
+.s9-pre { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:0.22em; text-transform:uppercase; margin-bottom:20px; display:flex; align-items:center; justify-content:center; gap:12px; }
+.s9-pre::before,.s9-pre::after { content:''; width:40px; height:1px; background:var(--border); }
+.s9-hero { font-family:'Bebas Neue',sans-serif; font-size:clamp(72px,12vw,160px); line-height:0.92; letter-spacing:-0.03em; color:white; margin-bottom:12px; }
+.s9-hero em { color:var(--orange); font-style:normal; }
+.s9-sub { font-size:18px; color:var(--muted); max-width:500px; margin:0 auto 48px; line-height:1.6; }
+.s9-contact { display:flex; gap:32px; justify-content:center; align-items:center; flex-wrap:wrap; }
+.s9-contact-item { display:flex; flex-direction:column; gap:4px; align-items:center; }
+.s9-contact-label { font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:0.2em; }
+.s9-contact-val { font-size:14px; font-weight:700; color:white; }
+.s9-contact-val.orange { color:var(--orange); }
+.s9-contact-sep { width:1px; height:36px; background:var(--border); }
+.s9-lines { position:absolute; inset:0; background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,107,0,0.008) 3px,rgba(255,107,0,0.008) 4px); pointer-events:none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 28 28" fill="none">
+      <circle cx="14" cy="14" r="13" stroke="#FF6B00" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+      <path d="M14 5C8 5 6 10 6 14C6 19 9 22 14 22C19 22 22 19 22 14" stroke="#FF6B00" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      <circle cx="14" cy="14" r="2.5" fill="#FF6B00"/>
+      <path d="M16.5 9L22 7.5L20.5 13" stroke="#FF6B00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+    <span class="nav-logo-text">Falla<em>Wallet</em></span>
+  </div>
+  <div class="nav-links">
+    <a href="#s2">Problema</a>
+    <a href="#s3">Mercado</a>
+    <a href="#s4">Solución</a>
+    <a href="#s5">Negocio</a>
+    <a href="#s6">Producto</a>
+    <a href="#s7">Fundador</a>
+    <a href="#s8">Lanzadera</a>
+  </div>
+  <div class="nav-tag">Lanzadera · Jun 2026</div>
+</nav>
+
+<!-- ═══ SLIDE 1 · PORTADA ═══ -->
+<section class="slide" id="s1">
+  <div class="grid-bg"></div>
+  <div class="glow s1-glow-a"></div>
+  <div class="glow s1-glow-b"></div>
+  <div class="slide-num">01 / 09</div>
+
+  <div class="s1-top-tag">
+    <div class="s1-dot"></div>
+    Candidatura Lanzadera · Septiembre 2026
+  </div>
+
+  <div class="s1-hero">
+    La <em>revolución</em><br>de tu casal.
+  </div>
+  <div class="s1-sub">
+    FallaWallet digitaliza la gestión de las comisiones falleras. Monedero, barra, cuotas, eventos y comunicación en una sola plataforma.
+  </div>
+
+  <div class="s1-meta">
+    <div class="s1-meta-item">
+      <div class="s1-meta-val">384<em>+</em></div>
+      <div class="s1-meta-label">Fallas en Valencia</div>
+    </div>
+    <div class="s1-sep"></div>
+    <div class="s1-meta-item">
+      <div class="s1-meta-val">122<em>K</em></div>
+      <div class="s1-meta-label">Falleros censados</div>
+    </div>
+    <div class="s1-sep"></div>
+    <div class="s1-meta-item">
+      <div class="s1-meta-val">7<em>M</em></div>
+      <div class="s1-meta-label">En desarrollo</div>
+    </div>
+    <div class="s1-sep"></div>
+    <div class="s1-meta-item">
+      <div class="s1-meta-val">810</div>
+      <div class="s1-meta-label">Commits · Solo</div>
+    </div>
+  </div>
+
+  <div class="s1-author">
+    <div class="s1-author-name"><em>Jacobo López Enguídanos</em> · Fundador &amp; CEO</div>
+    <div class="s1-date">Mayo 2026 · fallawallet.com</div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 2 · PROBLEMA ═══ -->
+<section class="slide" id="s2">
+  <div class="grid-bg"></div>
+  <div class="glow s2-glow"></div>
+  <div class="slide-num">02 / 09</div>
+
+  <div class="section-eyebrow">El problema</div>
+  <div class="section-title">Tu falla vive<br>en el <em>siglo XIX.</em></div>
+
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-card-accent"></div>
+      <div class="problem-icon">💸</div>
+      <div class="problem-title">Barra en efectivo</div>
+      <div class="problem-desc">Tickets de cartón, cambio equivocado, caja que no cuadra. Cada noche acaba con un descuadre imposible de justificar.</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-card-accent"></div>
+      <div class="problem-icon">📋</div>
+      <div class="problem-title">Cuotas sin control</div>
+      <div class="problem-desc">Excel manual, transferencias sin concepto, morosos invisibles. El tesorero pierde cientos de horas persiguiendo pagos.</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-card-accent"></div>
+      <div class="problem-icon">📱</div>
+      <div class="problem-title">WhatsApp como ERP</div>
+      <div class="problem-desc">La información de la falla se pierde entre memes y convocatorias. Sin trazabilidad, sin historial, sin organización.</div>
+    </div>
+    <div class="problem-quote">
+      Cada comisión mueve entre <em>15.000€ y 150.000€ al año</em> en cuotas, barra y eventos — sin ninguna herramienta digital diseñada para ellas.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 3 · MERCADO ═══ -->
+<section class="slide" id="s3">
+  <div class="grid-bg"></div>
+  <div class="glow s3-glow"></div>
+  <div class="slide-num">03 / 09</div>
+
+  <div class="section-eyebrow">El mercado</div>
+  <div class="section-title">Un nicho<br><em>sin cubrir.</em></div>
+
+  <div class="market-layout">
+    <div class="market-stats">
+      <div class="market-stat-big">
+        <div class="market-stat-n">384<em>+</em></div>
+        <div class="market-stat-l">Comisiones falleras solo en la ciudad de Valencia · Fuente: Junta Central Fallera 2024</div>
+      </div>
+      <div class="market-row">
+        <div class="market-mini">
+          <div class="market-mini-n">122<em>K</em></div>
+          <div class="market-mini-l">Falleros censados en Valencia · JCF 2026</div>
+        </div>
+        <div class="market-mini">
+          <div class="market-mini-n">800<em>+</em></div>
+          <div class="market-mini-l">Comisiones en toda la Comunitat Valenciana</div>
+        </div>
+        <div class="market-mini">
+          <div class="market-mini-n">39<em>€</em></div>
+          <div class="market-mini-l">Ticket mensual desde · Plan Básico</div>
+        </div>
+        <div class="market-mini">
+          <div class="market-mini-n">400<em>K</em></div>
+          <div class="market-mini-l">€/año MRR a 10% penetración en Valencia</div>
+        </div>
+      </div>
+    </div>
+    <div class="market-copy">
+      <div class="market-body">
+        Las fallas de Valencia mueven <strong>más de 9,2 millones de euros</strong> solo en monumentos cada año. Detrás de esas cifras hay 122.000 falleros gestionados con métodos que no han cambiado en décadas.<br><br>
+        <strong>No existe ningún competidor directo.</strong> Las herramientas de gestión de asociaciones genéricas no contemplan el flujo de la barra ni la estructura fallera específica.
+      </div>
+      <div class="market-expansion">
+        <div class="market-exp-title">Expansión natural del mercado</div>
+        <div class="market-exp-items">
+          <div class="market-exp-item"><div class="market-exp-dot"></div>Fogueres d'Alacant — festivity similar, ~200 comisiones</div>
+          <div class="market-exp-item"><div class="market-exp-dot"></div>Falles d'Ontinyent y otras localidades valencianas</div>
+          <div class="market-exp-item"><div class="market-exp-dot"></div>Fiestas patronales con estructura de comisión similar</div>
+          <div class="market-exp-item"><div class="market-exp-dot"></div>Fallas en el exterior — comunidades valencianas en 12 países</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 4 · SOLUCIÓN ═══ -->
+<section class="slide" id="s4">
+  <div class="grid-bg"></div>
+  <div class="glow s4-glow"></div>
+  <div class="slide-num">04 / 09</div>
+
+  <div class="section-eyebrow">La solución</div>
+  <div class="section-title">Una app.<br><em>Tu falla entera.</em></div>
+
+  <div class="solution-grid">
+    <div class="sol-card featured">
+      <div class="sol-card-top"></div>
+      <div class="sol-emoji">💳</div>
+      <div class="sol-title">Monedero Digital</div>
+      <div class="sol-desc">Recarga con tarjeta bancaria, saldo en tiempo real, historial completo. Sin efectivo, sin pérdidas.</div>
+      <div class="sol-tag">Básico</div>
+    </div>
+    <div class="sol-card">
+      <div class="sol-card-top"></div>
+      <div class="sol-emoji">⚡</div>
+      <div class="sol-title">Barra QR sin Efectivo</div>
+      <div class="sol-desc">Cobra en menos de 2 segundos escaneando el QR del fallero. Tesorería cuadrada cada noche al céntimo.</div>
+      <div class="sol-tag">Básico</div>
+    </div>
+    <div class="sol-card">
+      <div class="sol-card-top green"></div>
+      <div class="sol-emoji">🏦</div>
+      <div class="sol-title">Cuotas Online · Redsys</div>
+      <div class="sol-desc">Integración con Redsys certificada por el Banco de España. El tesorero ve el ingreso en tiempo real.</div>
+      <div class="sol-tag">Premium</div>
+    </div>
+    <div class="sol-card">
+      <div class="sol-card-top"></div>
+      <div class="sol-emoji">📅</div>
+      <div class="sol-title">Agenda &amp; Eventos</div>
+      <div class="sol-desc">Inscripción con un toque, eventos de pago integrados, lista de asistentes exportable a Excel.</div>
+      <div class="sol-tag">Básico</div>
+    </div>
+    <div class="sol-card">
+      <div class="sol-card-top purple"></div>
+      <div class="sol-emoji">👨‍👩‍👧</div>
+      <div class="sol-title">Familia + Bizum interno</div>
+      <div class="sol-desc">Gestión de unidades familiares padres/hijos y transferencias entre falleros sin comisiones.</div>
+      <div class="sol-tag">Premium</div>
+    </div>
+    <div class="sol-card">
+      <div class="sol-card-top green"></div>
+      <div class="sol-emoji">👕</div>
+      <div class="sol-title">Tienda de Ropa Oficial</div>
+      <div class="sol-desc">Polares, camisetas y sudaderas con selector de talla. Pedido con justificante digital al tesorero.</div>
+      <div class="sol-tag">Premium</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 5 · MODELO DE NEGOCIO ═══ -->
+<section class="slide" id="s5">
+  <div class="grid-bg"></div>
+  <div class="glow s5-glow"></div>
+  <div class="slide-num">05 / 09</div>
+
+  <div class="section-eyebrow">Modelo de negocio</div>
+  <div class="section-title">SaaS B2B.<br><em>Recurrente.</em></div>
+
+  <div class="biz-layout">
+    <div class="plans">
+      <div class="plan-card">
+        <div class="plan-badge">Plan Básico</div>
+        <div class="plan-price-row">
+          <div class="plan-price-n">39</div>
+          <div class="plan-price-cur">€</div>
+          <div class="plan-price-unit">/mes · IVA incl.</div>
+        </div>
+        <div class="plan-annual">→ 468€/año por comisión</div>
+        <div class="plan-feats">
+          <div class="plan-feat">Carnet QR · Monedero digital</div>
+          <div class="plan-feat">Barra sin efectivo (TPV QR)</div>
+          <div class="plan-feat">Agenda · Tablón de noticias</div>
+          <div class="plan-feat">Onboarding + soporte WhatsApp</div>
+        </div>
+      </div>
+      <div class="plan-card hot">
+        <div class="plan-popular-tag">Más popular</div>
+        <div class="plan-badge hot">Plan Premium</div>
+        <div class="plan-price-row">
+          <div class="plan-price-n">69</div>
+          <div class="plan-price-cur">€</div>
+          <div class="plan-price-unit">/mes · IVA incl.</div>
+        </div>
+        <div class="plan-annual">→ 828€/año por comisión</div>
+        <div class="plan-feats">
+          <div class="plan-feat bold">Todo el plan Básico</div>
+          <div class="plan-feat bold">Cuotas online · Redsys</div>
+          <div class="plan-feat bold">Tienda de ropa con tallas</div>
+          <div class="plan-feat bold">Bizum entre falleros</div>
+          <div class="plan-feat bold">Gestión familiar padres/hijos</div>
+          <div class="plan-feat bold">Panel de tesorería avanzado</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="biz-right">
+      <div class="biz-metric">
+        <div class="biz-metric-n">400<em>K€</em></div>
+        <div class="biz-metric-l">ARR potencial · 10% penetración Valencia · Plan Básico</div>
+      </div>
+      <div class="biz-metric">
+        <div class="biz-metric-n">39–69<em>€</em></div>
+        <div class="biz-metric-l">Ticket mensual por cliente · Sin permanencia · Sin instalación</div>
+      </div>
+      <div class="biz-metric">
+        <div class="biz-metric-n">&lt;24<em>h</em></div>
+        <div class="biz-metric-l">Tiempo de configuración por cliente · Sin fricción de onboarding</div>
+      </div>
+      <div class="biz-note">
+        Sin costes de instalación. Sin permanencia. Margen alto al ser infraestructura cloud pura sin inventario físico. CAC bajo por la naturaleza viral del producto — una falla recomienda a otra.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 6 · PRODUCTO / TRACCIÓN ═══ -->
+<section class="slide" id="s6">
+  <div class="grid-bg"></div>
+  <div class="glow s6-glow"></div>
+  <div class="slide-num">06 / 09</div>
+
+  <div class="section-eyebrow">El producto</div>
+  <div class="section-title">MVP en<br><em>producción.</em></div>
+
+  <div class="traction-grid">
+    <div class="traction-stats">
+      <div class="trac-big">
+        <div class="trac-big-n">810</div>
+        <div class="trac-big-l">Commits en 7 meses · Historial verificado · 28 oct 2025 – 27 may 2026</div>
+      </div>
+      <div class="trac-row">
+        <div class="trac-mini">
+          <div class="trac-mini-n">55</div>
+          <div class="trac-mini-l">Días de desarrollo activo</div>
+        </div>
+        <div class="trac-mini">
+          <div class="trac-mini-n">90<em style="font-size:20px;color:var(--orange)">h+</em></div>
+          <div class="trac-mini-l">Horas de trabajo efectivo estimadas</div>
+        </div>
+        <div class="trac-mini">
+          <div class="trac-mini-n">1</div>
+          <div class="trac-mini-l">Desarrollador · Solo</div>
+        </div>
+        <div class="trac-mini">
+          <div class="trac-mini-n">16</div>
+          <div class="trac-mini-l">Cloud Functions en producción</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="traction-tech">
+      <div>
+        <div class="tech-label">Stack tecnológico</div>
+        <div class="tech-stack">
+          <div class="tech-tag orange">Firebase</div>
+          <div class="tech-tag orange">Node.js</div>
+          <div class="tech-tag orange">Redsys</div>
+          <div class="tech-tag">PWA</div>
+          <div class="tech-tag">Cloud Functions</div>
+          <div class="tech-tag">Firestore</div>
+          <div class="tech-tag">FCM Push</div>
+          <div class="tech-tag">Stripe</div>
+        </div>
+      </div>
+      <div>
+        <div class="tech-label">Seguridad auditada</div>
+        <div class="audit-box">
+          <div class="audit-row">
+            <span class="audit-key">API keys</span>
+            <span class="audit-val green">Restringidas por dominio</span>
+          </div>
+          <div class="audit-row">
+            <span class="audit-key">Firestore rules</span>
+            <span class="audit-val green">Multi-tenant auditadas</span>
+          </div>
+          <div class="audit-row">
+            <span class="audit-key">CVEs dependencias</span>
+            <span class="audit-val green">0 vulnerabilidades</span>
+          </div>
+          <div class="audit-row">
+            <span class="audit-key">Redsys certificación</span>
+            <span class="audit-val green">Banco de España</span>
+          </div>
+          <div class="audit-row">
+            <span class="audit-key">HTTP security headers</span>
+            <span class="audit-val orange">X-Frame · HSTS · CSP</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tech-label">Disponible en</div>
+        <div class="tech-stack">
+          <div class="tech-tag orange">fallawallet.com</div>
+          <div class="tech-tag">iOS (PWA)</div>
+          <div class="tech-tag">Android (PWA)</div>
+          <div class="tech-tag">Web</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 7 · FUNDADOR ═══ -->
+<section class="slide" id="s7">
+  <div class="grid-bg"></div>
+  <div class="glow s7-glow"></div>
+  <div class="slide-num">07 / 09</div>
+
+  <div class="section-eyebrow">El fundador</div>
+  <div class="section-title">Construido<br><em>desde dentro.</em></div>
+
+  <div class="founder-layout">
+    <div class="founder-card">
+      <div class="founder-avatar">JL</div>
+      <div class="founder-name">Jacobo López Enguídanos</div>
+      <div class="founder-role">Fundador · CEO · CTO</div>
+      <div class="founder-facts">
+        <div class="founder-fact">
+          <div class="founder-fact-icon">🎓</div>
+          <div class="founder-fact-text"><strong>Ingeniería Biomédica</strong> · Universidad Politécnica de Valencia · 23 años</div>
+        </div>
+        <div class="founder-fact">
+          <div class="founder-fact-icon">🔥</div>
+          <div class="founder-fact-text">Fallero de la <strong>Comisión Conde de Altea · Salamanca</strong> — conocimiento profundo del usuario</div>
+        </div>
+        <div class="founder-fact">
+          <div class="founder-fact-icon">💻</div>
+          <div class="founder-fact-text"><strong>Full-stack</strong> — ha construido el 100% del producto en solitario: frontend, backend, infra, pagos, seguridad</div>
+        </div>
+        <div class="founder-fact">
+          <div class="founder-fact-icon">📍</div>
+          <div class="founder-fact-text">Valenciano. <strong>Disponibilidad presencial completa</strong> en Lanzadera desde septiembre</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="founder-right">
+      <div class="founder-timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-items">
+          <div class="timeline-item">
+            <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+            <div class="timeline-content">
+              <div class="timeline-date">28 OCT 2025</div>
+              <div class="timeline-title">Primer commit — Día 1</div>
+              <div class="timeline-desc">Setup del entorno, estructura Firebase, primeras funcionalidades base.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+            <div class="timeline-content">
+              <div class="timeline-date">DIC 2025 – ENE 2026</div>
+              <div class="timeline-title">Sprint principal — 200+ commits</div>
+              <div class="timeline-desc">Implementación del core: monedero, barra QR, Cloud Functions, Firestore rules multi-tenant.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+            <div class="timeline-content">
+              <div class="timeline-date">FEB – ABR 2026</div>
+              <div class="timeline-title">Integración Redsys + Stripe + Premium</div>
+              <div class="timeline-desc">Certificación Redsys, tienda de ropa, panel de tesorería avanzado, gestión familiar.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+            <div class="timeline-content">
+              <div class="timeline-date">MAY 2026</div>
+              <div class="timeline-title">MVP listo · 810 commits · Auditoría de seguridad</div>
+              <div class="timeline-desc">Producto en producción en fallawallet.com. Seguridad auditada. Push notifications. Listo para primeros clientes.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="founder-why">
+        <div class="founder-why-title">¿Por qué yo?</div>
+        <div class="founder-why-text">
+          Soy fallero. <em>Viví el problema en primera persona</em> antes de escribir una sola línea de código. No hay ningún fundador en España con más conocimiento del usuario final de este producto que yo. Y lo he demostrado construyéndolo entero, solo, en 7 meses.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 8 · POR QUÉ LANZADERA ═══ -->
+<section class="slide" id="s8">
+  <div class="grid-bg"></div>
+  <div class="glow s8-glow"></div>
+  <div class="slide-num">08 / 09</div>
+
+  <div class="section-eyebrow">Por qué Lanzadera</div>
+  <div class="section-title">Lo que<br><em>necesito ahora.</em></div>
+
+  <div class="ask-layout">
+    <div class="ask-left">
+      <div class="ask-item">
+        <div class="ask-item-num">01</div>
+        <div>
+          <div class="ask-item-title">De producto a empresa</div>
+          <div class="ask-item-desc">Tengo el mejor MVP posible para este mercado. Lo que me falta es estructura comercial, primeras ventas y modelo de go-to-market en las 384 fallas de Valencia.</div>
+        </div>
+      </div>
+      <div class="ask-item">
+        <div class="ask-item-num">02</div>
+        <div>
+          <div class="ask-item-title">Valencia como ventaja</div>
+          <div class="ask-item-desc">Lanzadera está en la capital mundial de las fallas. El ecosistema, los mentores y los contactos locales son irremplazables para penetrar este mercado específico.</div>
+        </div>
+      </div>
+      <div class="ask-item">
+        <div class="ask-item-num">03</div>
+        <div>
+          <div class="ask-item-title">Escalar más allá de Valencia</div>
+          <div class="ask-item-desc">Fogueres, Moros y Cristianos, comunidades valencianas en el exterior. Necesito el apoyo inversor y de red para dar el salto fuera de la Comunitat.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ask-right">
+      <div>
+        <div class="roadmap-label">Roadmap con Lanzadera</div>
+        <div class="roadmap-items">
+          <div class="rm-item">
+            <div class="rm-quarter">Q3 26</div>
+            <div class="rm-content">
+              <div class="rm-title">Primeras 10 fallas de pago</div>
+              <div class="rm-desc">Sales playbook, onboarding replicable, primeras referencias en Valencia ciudad.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-quarter">Q4 26</div>
+            <div class="rm-content">
+              <div class="rm-title">50 comisiones · MRR 2.000–3.500€</div>
+              <div class="rm-desc">Campaña pre-Fallas 2027, acuerdos con federaciones locales, expansión provincia.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-quarter">Q1 27</div>
+            <div class="rm-content">
+              <div class="rm-title">Fallas 2027 — sprint de adquisición</div>
+              <div class="rm-desc">La temporada alta. Objetivo: 100+ comisiones activas antes de marzo 2027.</div>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-quarter">Q2 27</div>
+            <div class="rm-content">
+              <div class="rm-title">Expansión Fogueres + ronda seed</div>
+              <div class="rm-desc">Primer mercado exterior validado. Deck para ronda de inversión.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ask-cta">
+        <div class="ask-cta-text">
+          <em>Tengo el producto.</em> Lanzadera tiene el ecosistema, los mentores y la red en Valencia. Juntos podemos digitalizar una tradición de 500 años.
+        </div>
+        <div class="ask-cta-url">→ fallawallet.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 9 · CIERRE ═══ -->
+<section class="slide" id="s9">
+  <div class="grid-bg"></div>
+  <div class="glow s9-glow"></div>
+  <div class="s9-lines"></div>
+  <div class="slide-num">09 / 09</div>
+
+  <div class="s9-pre">FallaWallet · Lanzadera 2026</div>
+  <div class="s9-hero">Digitaliza<br>la <em>tradición.</em></div>
+  <div class="s9-sub">La gestión integral para tu Comisión Fallera. MVP en producción. Listo para crecer.</div>
+
+  <div class="s9-contact">
+    <div class="s9-contact-item">
+      <div class="s9-contact-label">Fundador</div>
+      <div class="s9-contact-val">Jacobo López Enguídanos</div>
+    </div>
+    <div class="s9-contact-sep"></div>
+    <div class="s9-contact-item">
+      <div class="s9-contact-label">Web</div>
+      <div class="s9-contact-val orange">fallawallet.com</div>
+    </div>
+    <div class="s9-contact-sep"></div>
+    <div class="s9-contact-item">
+      <div class="s9-contact-label">Email</div>
+      <div class="s9-contact-val">info@fallawallet.com</div>
+    </div>
+    <div class="s9-contact-sep"></div>
+    <div class="s9-contact-item">
+      <div class="s9-contact-label">Convocatoria</div>
+      <div class="s9-contact-val">Sep 2026</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
